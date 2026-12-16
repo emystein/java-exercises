@@ -3,7 +3,7 @@ package ar.com.flow.kata.reversepolishnotation;
 import java.math.BigDecimal;
 
 abstract class TwoOperandsOperation implements ArithmeticOperation {
-    public BigDecimal executeOn(Calculator calculator) {
+    public BigDecimal executeOn(PolymorphicCalculator calculator) {
         if (calculator.hasNotEnoughOperands()) {
             throw new MalformedExpression();
         }

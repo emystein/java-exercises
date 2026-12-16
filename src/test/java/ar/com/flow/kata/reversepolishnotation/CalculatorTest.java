@@ -10,7 +10,9 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class CalculatorTest {
+public abstract class CalculatorTest {
+    protected static Calculator calculator;
+
     @ParameterizedTest
     @CsvSource({
             "3 4 +, 7",
@@ -25,7 +27,6 @@ public class CalculatorTest {
             "3  4   +, 7"
     })
     public void correctExpression(String expression, BigDecimal expected) {
-        Calculator calculator = new Calculator();
         BigDecimal result = calculator.evaluate(expression);
         assertThat(result).isEqualByComparingTo(expected);
     }
@@ -33,7 +34,6 @@ public class CalculatorTest {
     @ParameterizedTest
     @ValueSource(strings = {"0", "0.00"})
     public void divideBy0(String zero) {
-        Calculator calculator = new Calculator();
         assertThrows(ArithmeticException.class, () -> calculator.evaluate("2 " + zero + " /"));
     }
 
@@ -46,13 +46,11 @@ public class CalculatorTest {
             }
     )
     public void illegalArguments(String expression) {
-        Calculator calculator = new Calculator();
         assertThrows(IllegalArgumentException.class, () -> calculator.evaluate(expression));
     }
 
     @Test
     public void expressionShouldNotHaveMoreOperatorsThanExpected() {
-        Calculator calculator = new Calculator();
         assertThrows(MalformedExpression.class, () -> calculator.evaluate("3 4 + +"));
     }
 }

@@ -10,7 +10,7 @@ public class Identity implements ArithmeticOperation {
     }
 
     @Override
-    public BigDecimal executeOn(Calculator calculator) {
+    public BigDecimal executeOn(PolymorphicCalculator calculator) {
         return value;
     }
 }
