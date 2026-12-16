@@ -1,5 +1,7 @@
 package ar.com.flow.kata.reversepolishnotation;
 
+import java.math.BigDecimal;
+
 public interface Operation {
-    Double execute(Double firstOperand, Double secondOperand);
+    BigDecimal execute(BigDecimal firstOperand, BigDecimal secondOperand);
 }

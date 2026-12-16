@@ -5,7 +5,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.math.BigDecimal;
+
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ReversePolishCalculatorTest {
@@ -15,20 +17,24 @@ public class ReversePolishCalculatorTest {
             "3 4 -, -1",
             "3 4 *, 12",
             "6 2 /, 3",
+            "0.1 0.2 +, 0.3",
+            "9007199254740993 9007199254740992 -, 1",
+            "1 3 /, 0.3333333333333333333333333333333333",
             "1 2 3 * -, -5",
             "0, 0",
             "3  4   +, 7"
     })
-    public void correctExpression(String expression, Double expected) {
+    public void correctExpression(String expression, BigDecimal expected) {
         Calculator calculator = new Calculator();
-        Double result = calculator.evaluate(expression);
-        assertEquals(expected, result);
+        BigDecimal result = calculator.evaluate(expression);
+        assertThat(result).isEqualByComparingTo(expected);
     }
 
-    @Test
-    public void divideBy0() {
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "0.00"})
+    public void divideBy0(String zero) {
         Calculator calculator = new Calculator();
-        assertThrows(DivideByZeroException.class, () -> calculator.evaluate("2 0 /"));
+        assertThrows(DivideByZeroException.class, () -> calculator.evaluate("2 " + zero + " /"));
     }
 
     @ParameterizedTest

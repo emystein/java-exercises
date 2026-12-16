@@ -1,8 +1,10 @@
 package ar.com.flow.kata.reversepolishnotation;
 
+import java.math.BigDecimal;
+
 public class Identity implements Operation {
     @Override
-    public Double execute(Double firstOperand, Double secondOperand) {
+    public BigDecimal execute(BigDecimal firstOperand, BigDecimal secondOperand) {
         return firstOperand;
     }
 }

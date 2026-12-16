@@ -1,17 +1,18 @@
 package ar.com.flow.kata.reversepolishnotation;
 
+import java.math.BigDecimal;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
 public class Calculator {
-    public Double evaluate(String stringExpression) {
+    public BigDecimal evaluate(String stringExpression) {
         if (stringExpression.isBlank()) {
             throw new IllegalArgumentException("Wrong expression");
         }
         String[] splitExpression = stringExpression.split(" ");
-        Stack<Double> stack = new Stack<>();
-        Double firstOperand;
-        Double secondOperand;
+        Stack<BigDecimal> stack = new Stack<>();
+        BigDecimal firstOperand;
+        BigDecimal secondOperand;
         for (String element : splitExpression) {
             if (element.isBlank()) {
                 continue;
@@ -26,7 +27,7 @@ public class Calculator {
                 Operation operation = parseOperation(element);
                 stack.push(operation.execute(firstOperand, secondOperand));
             } else {
-                stack.push(Double.valueOf(element));
+                stack.push(new BigDecimal(element));
             }
         }
         return stack.pop();
