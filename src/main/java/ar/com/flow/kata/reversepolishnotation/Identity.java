@@ -2,9 +2,15 @@ package ar.com.flow.kata.reversepolishnotation;
 
 import java.math.BigDecimal;
 
-public class Identity implements Operation {
+public class Identity implements ArithmeticOperation {
+    private final BigDecimal value;
+
+    public Identity(String value) {
+        this.value = new BigDecimal(value);
+    }
+
     @Override
-    public BigDecimal execute(BigDecimal firstOperand, BigDecimal secondOperand) {
-        return firstOperand;
+    public BigDecimal executeOn(Calculator calculator) {
+        return value;
     }
 }

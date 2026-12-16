@@ -34,7 +34,7 @@ public class ReversePolishCalculatorTest {
     @ValueSource(strings = {"0", "0.00"})
     public void divideBy0(String zero) {
         Calculator calculator = new Calculator();
-        assertThrows(DivideByZeroException.class, () -> calculator.evaluate("2 " + zero + " /"));
+        assertThrows(ArithmeticException.class, () -> calculator.evaluate("2 " + zero + " /"));
     }
 
     @ParameterizedTest

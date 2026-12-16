@@ -1,57 +1,29 @@
 package ar.com.flow.kata.reversepolishnotation;
 
 import java.math.BigDecimal;
-import java.util.EmptyStackException;
 import java.util.Stack;
 
 public class Calculator {
+    private final Stack<BigDecimal> operands = new Stack<>();
+
     public BigDecimal evaluate(String stringExpression) {
         if (stringExpression.isBlank()) {
             throw new IllegalArgumentException("Wrong expression");
         }
-        String[] splitExpression = stringExpression.split(" ");
-        Stack<BigDecimal> stack = new Stack<>();
-        BigDecimal firstOperand;
-        BigDecimal secondOperand;
+        String[] splitExpression = stringExpression.split("\\s+");
         for (String element : splitExpression) {
-            if (element.isBlank()) {
-                continue;
-            }
-            if (isAnOperator(element)) {
-                try {
-                    secondOperand = stack.pop();
-                    firstOperand = stack.pop();
-                } catch (EmptyStackException e) {
-                    throw new MalformedExpression();
-                }
-                Operation operation = parseOperation(element);
-                stack.push(operation.execute(firstOperand, secondOperand));
-            } else {
-                stack.push(new BigDecimal(element));
-            }
+            ArithmeticOperation operation = OperationParser.parseOperation(element);
+            BigDecimal result = operation.executeOn(this);
+            operands.push(result);
         }
-        return stack.pop();
+        return operands.pop();
     }
 
-    private Operation parseOperation(String element) {
-        switch (element) {
-            case "+" -> {
-                return new Sum();
-            }
-            case "-" -> {
-                return new Subtraction();
-            }
-            case "*" -> {
-                return new Multiplication();
-            }
-            case "/" -> {
-                return new Division();
-            }
-        }
-        return new Identity();
+    public boolean hasNotEnoughOperands() {
+        return operands.size() < 2;
     }
 
-    private boolean isAnOperator(String element) {
-        return element.equals("+") || element.equals("-") || element.equals("*") || element.equals("/");
+    public BigDecimal popOperand() {
+        return operands.pop();
     }
 }
