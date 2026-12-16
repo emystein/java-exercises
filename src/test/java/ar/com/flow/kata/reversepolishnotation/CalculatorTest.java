@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class ReversePolishCalculatorTest {
+public class CalculatorTest {
     @ParameterizedTest
     @CsvSource({
             "3 4 +, 7",
