@@ -9,9 +9,9 @@ public class PolymorphicCalculator implements Calculator {
     @Override
     public BigDecimal evaluate(String expression) {
         if (expression.isBlank()) {
-            // TODO throw MalformedExpression
-            throw new IllegalArgumentException("Wrong expression");
+            throw new MalformedExpression();
         }
+        operands.clear();
         String[] expressionElements = expression.split("\\s+");
         for (String element : expressionElements) {
             ArithmeticOperation operation = OperationParser.parseOperation(element);

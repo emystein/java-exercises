@@ -24,7 +24,7 @@ public abstract class CalculatorTest {
             "1 3 /, 0.3333333333333333333333333333333333",
             "1 2 3 * -, -5",
             "0, 0",
-            "3  4   +, 7"
+            "   3   4   +, 7",
     })
     public void correctExpression(String expression, BigDecimal expected) {
         BigDecimal result = calculator.evaluate(expression);
@@ -42,15 +42,21 @@ public abstract class CalculatorTest {
             {
                     "",
                     "  ",
-                    "a b +",
+                    "3 4 + +",
             }
     )
-    public void illegalArguments(String expression) {
-        assertThrows(IllegalArgumentException.class, () -> calculator.evaluate(expression));
+    public void malformedExpression(String expression) {
+        assertThrows(MalformedExpression.class, () -> calculator.evaluate(expression));
     }
 
-    @Test
-    public void expressionShouldNotHaveMoreOperatorsThanExpected() {
-        assertThrows(MalformedExpression.class, () -> calculator.evaluate("3 4 + +"));
+    @ParameterizedTest
+    @ValueSource(strings =
+            {
+                    "2 NaN +",
+                    "NaN 2 +",
+            }
+    )
+    public void numberFormatException(String expression) {
+        assertThrows(NumberFormatException.class, () -> calculator.evaluate(expression));
     }
 }

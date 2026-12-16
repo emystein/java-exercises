@@ -7,9 +7,13 @@ import java.util.Stack;
 public class SingletonCalculator implements Calculator {
     @Override
     public BigDecimal evaluate(String expression) {
+        if (expression.isBlank()) {
+            throw new MalformedExpression();
+        }
+
         Stack<BigDecimal> stack = new Stack<>();
 
-        for (String token : expression.trim().split("\\s+")) {
+        for (String token : expression.split("\\s+")) {
             switch (token) {
                 case "+", "-", "*", "/" -> {
                     if (stack.size() < 2) {
