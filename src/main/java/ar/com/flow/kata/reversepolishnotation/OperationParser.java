@@ -1,7 +1,7 @@
 package ar.com.flow.kata.reversepolishnotation;
 
 public class OperationParser {
-    public static ArithmeticOperation parseOperation(String symbol) {
+    public ArithmeticOperation parseOperation(String symbol) {
         return switch (symbol) {
             case "+" -> new Sum();
             case "-" -> new Subtraction();
