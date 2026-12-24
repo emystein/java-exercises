@@ -1,8 +1,8 @@
 package ar.com.flow.kata.bingo;
 
 public final class MarkedCell extends Cell {
-    public MarkedCell(int x, int y, String value) {
-        super(x, y, value);
+    public MarkedCell(Coordinate coordinate, String value) {
+        super(coordinate, value);
     }
 
     @Override

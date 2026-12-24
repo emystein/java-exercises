@@ -10,16 +10,16 @@ public class BingoBoard {
 		this.board = new UninitializedBingoBoard(width, height);
 	}
 
-	public void defineCell(int x, int y, String value) {
-		board = board.defineCell(x, y, value);
+	public void defineCell(Coordinate coordinate, String value) {
+		board = board.defineCell(coordinate, value);
 	}
 
-	public void markCell(int x, int y) {
-		board.markCellAt(x, y);
+	public void markCell(Coordinate coordinate) {
+		board.markCellAt(coordinate);
 	}
 
-	public boolean isMarked(int x, int y) {
-		Cell cell = board.getCellAt(x, y);
+	public boolean isMarked(Coordinate coordinate) {
+		Cell cell = board.getCellAt(coordinate);
 		return cell != null && cell.isMarked();
 	}
 

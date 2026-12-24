@@ -6,15 +6,15 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
     }
 
     @Override
-    public BaseBingoBoard defineCell(int x, int y, String value) {
-        if (getCellAt(x, y) != null) {
+    public BaseBingoBoard defineCell(Coordinate coordinate, String value) {
+        if (getCellAt(coordinate) != null) {
             throw new IllegalStateException("Cell already defined");
         }
         var alreadyPresentCell = cellForValue(value);
         if (alreadyPresentCell != null) {
             throw new IllegalStateException("Value already present at Cell: " + alreadyPresentCell);
         }
-        addCell(new UnmarkedCell(x, y, value));
+        addCell(new UnmarkedCell(coordinate, value));
         if (allCellsAreFilled()) {
             return new InitializedBingoBoard(getCellGrid());
         } else {
@@ -23,7 +23,7 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
     }
 
     @Override
-    public void markCellAt(int x, int y) {
+    public void markCellAt(Coordinate coordinate) {
         throw new IllegalStateException("Board not initialized");
     }
 }

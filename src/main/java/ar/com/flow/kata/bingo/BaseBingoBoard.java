@@ -8,24 +8,25 @@ import java.util.stream.Collectors;
 public abstract class BaseBingoBoard {
     protected final Cell[][] cellGrid;
 
-    public abstract BaseBingoBoard defineCell(int x, int y, String value);
+    public abstract BaseBingoBoard defineCell(Coordinate coordinate, String value);
 
-    public abstract void markCellAt(int x, int y);
+    public abstract void markCellAt(Coordinate coordinate);
 
     public BaseBingoBoard(Cell[][] cellGrid) {
         this.cellGrid = cellGrid;
     }
 
     public void addCell(Cell cellToAdd) {
-        cellGrid[cellToAdd.x()][cellToAdd.y()] = cellToAdd;
+        Coordinate coordinate = cellToAdd.coordinate();
+        cellGrid[coordinate.x()][coordinate.y()] = cellToAdd;
     }
 
     public Cell[][] getCellGrid() {
         return cellGrid;
     }
 
-    public Cell getCellAt(int x, int y) {
-        return cellGrid[x][y];
+    public Cell getCellAt(Coordinate coordinate) {
+        return cellGrid[coordinate.x()][coordinate.y()];
     }
 
     public Cell cellForValue(String value) {

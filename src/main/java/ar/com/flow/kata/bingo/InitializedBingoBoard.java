@@ -9,12 +9,12 @@ public class InitializedBingoBoard extends BaseBingoBoard {
     }
 
     @Override
-    public BaseBingoBoard defineCell(int x, int y, String value) {
+    public BaseBingoBoard defineCell(Coordinate coordinate, String value) {
         throw new IllegalStateException("cell already defined");
     }
 
     @Override
-    public void markCellAt(int x, int y) {
-        cellGrid[x][y] = cellGrid[x][y].mark();
+    public void markCellAt(Coordinate coordinate) {
+        addCell(getCellAt(coordinate).mark());
     }
 }

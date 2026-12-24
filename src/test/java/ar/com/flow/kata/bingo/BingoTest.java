@@ -24,7 +24,7 @@ class BingoTest {
 	void whenAllFieldsAreSetTheBoarIsInitialized() {
 		String anyValue = "42";
 		board = new BingoBoard(1, 1);
-		board.defineCell(0, 0, anyValue);
+		board.defineCell(new Coordinate(0, 0), anyValue);
 		assertThat(board.isInitialized()).isTrue();
 	}
 
@@ -33,17 +33,18 @@ class BingoTest {
 		String one = "one, two, three";
 		String two = "Bingo cells can contain any text";
 		board = new BingoBoard(1, 2);
-		board.defineCell(0, 0, one);
-		board.defineCell(0, 1, two);
+		board.defineCell(new Coordinate(0, 0), one);
+		board.defineCell(new Coordinate(0, 1), two);
 		assertThat(board.isInitialized()).isTrue();
 	}
 
 	@Test
 	void aDefinedCellCantBeRedefinedEvenIfItsTheSameValue() {
 		String anyValue = "42";
+		Coordinate coordinate = new Coordinate(0, 0);
 		board = new BingoBoard(1, 1);
-		board.defineCell(0, 0, anyValue);
-		assertThatThrownBy(() -> board.defineCell(0, 0, anyValue)) //
+		board.defineCell(coordinate, anyValue);
+		assertThatThrownBy(() -> board.defineCell(coordinate, anyValue)) //
 				.isInstanceOf(RuntimeException.class) //
 				.hasMessageContaining("already defined");
 	}
@@ -52,8 +53,8 @@ class BingoTest {
 	void duplicateCellsAreNotAllowed() {
 		String anyValue = "42";
 		board = new BingoBoard(2, 2);
-		board.defineCell(0, 1, anyValue);
-		assertThatThrownBy(() -> board.defineCell(1, 0, anyValue)) //
+		board.defineCell(new Coordinate(0, 1), anyValue);
+		assertThatThrownBy(() -> board.defineCell(new Coordinate(1, 0), anyValue)) //
 				.isInstanceOf(RuntimeException.class) //
 				.hasMessageContaining("Value already present at Cell:");
 	}
@@ -61,18 +62,23 @@ class BingoTest {
 	@Test
 	void aNonInitializedBoardCannotBeMarked() {
 		board = new BingoBoard(1, 1);
-		assertThatThrownBy(() -> board.markCell(0, 0)) //
+		assertThatThrownBy(() -> board.markCell(new Coordinate(0, 0))) //
 				.isInstanceOf(RuntimeException.class) //
 				.hasMessageContaining("not initialized");
 	}
 
 	@Test
-	void whenAllCellGetsMarkedItIsMarked() {
-		String anyValue = "42";
-		board = new BingoBoard(1, 1);
-		board.defineCell(0, 0, anyValue);
-		board.markCell(0, 0);
-		assertThat(board.isMarked(0, 0)).isTrue();
+	void markingACellOnlyMarksTheRequestedCoordinate() {
+		Coordinate left = new Coordinate(0, 0);
+		Coordinate right = new Coordinate(1, 0);
+		board = new BingoBoard(2, 1);
+		board.defineCell(left, "7");
+		board.defineCell(right, "42");
+
+		board.markCell(right);
+
+		assertThat(board.isMarked(right)).isTrue();
+		assertThat(board.isMarked(left)).isFalse();
 	}
 
 }

@@ -1,22 +1,16 @@
 package ar.com.flow.kata.bingo;
 
 public abstract sealed class Cell permits UnmarkedCell, MarkedCell {
-    private final int x;
-    private final int y;
+    private final Coordinate coordinate;
     private final String value;
 
-    protected Cell(int x, int y, String value) {
-        this.x = x;
-        this.y = y;
+    protected Cell(Coordinate coordinate, String value) {
+        this.coordinate = coordinate;
         this.value = value;
     }
 
-    public int x() {
-        return x;
-    }
-
-    public int y() {
-        return y;
+    public Coordinate coordinate() {
+        return coordinate;
     }
 
     public String value() {
@@ -30,16 +24,17 @@ public abstract sealed class Cell permits UnmarkedCell, MarkedCell {
     @Override
     public final boolean equals(Object other) {
         return other instanceof Cell cell && getClass() == cell.getClass()
-                && x == cell.x && y == cell.y;
+                && coordinate.equals(cell.coordinate);
     }
 
     @Override
     public final int hashCode() {
-        return 31 * x + y;
+        return coordinate.hashCode();
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "[x=" + x + ", y=" + y + ", value=" + value + "]";
+        return getClass().getSimpleName() + "[x=" + coordinate.x() + ", y=" + coordinate.y()
+                + ", value=" + value + "]";
     }
 }

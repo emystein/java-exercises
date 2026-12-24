@@ -1,8 +1,8 @@
 package ar.com.flow.kata.bingo;
 
 public final class UnmarkedCell extends Cell {
-    public UnmarkedCell(int x, int y, String value) {
-        super(x, y, value);
+    public UnmarkedCell(Coordinate coordinate, String value) {
+        super(coordinate, value);
     }
 
     @Override
@@ -12,6 +12,6 @@ public final class UnmarkedCell extends Cell {
 
     @Override
     public MarkedCell mark() {
-        return new MarkedCell(x(), y(), value());
+        return new MarkedCell(coordinate(), value());
     }
 }
