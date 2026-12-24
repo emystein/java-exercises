@@ -12,7 +12,7 @@ public class InitializedBingoBoard extends BaseBingoBoard {
 
     @Override
     public void markCell(int x, int y) {
-        cells[x][y] = new MarkedCell(x, y, cells[x][y].getValue());
+        cells[x][y] = cells[x][y].mark();
     }
 
     @Override

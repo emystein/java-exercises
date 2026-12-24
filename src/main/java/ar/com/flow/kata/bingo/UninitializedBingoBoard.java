@@ -13,11 +13,11 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
         for (int c = 0; c < cells.length; c++) {
             for (int r = 0; r < cells[c].length; r++) {
                 Cell cell = cells[c][r];
-                if (cell != null && value.equals(cell.getValue()))
+                if (cell != null && value.equals(cell.value()))
                     throw new IllegalStateException(value + " already present at " + c + "," + r);
             }
         }
-        cells[x][y] = new Cell(x, y, value);
+        cells[x][y] = new UnmarkedCell(x, y, value);
     }
 
     @Override
