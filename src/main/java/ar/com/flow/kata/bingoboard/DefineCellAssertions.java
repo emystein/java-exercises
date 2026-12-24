@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 final class DefineCellAssertions implements Assertion<Cell> {
     private final BingoBoard board;

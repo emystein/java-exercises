@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 public abstract sealed class Cell permits EmptyCell, UnmarkedCell, MarkedCell {
     private final Coordinate coordinate;

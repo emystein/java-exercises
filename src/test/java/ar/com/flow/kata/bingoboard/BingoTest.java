@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

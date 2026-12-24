@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 public final class EmptyCell extends Cell {
     public EmptyCell(Coordinate coordinate) {

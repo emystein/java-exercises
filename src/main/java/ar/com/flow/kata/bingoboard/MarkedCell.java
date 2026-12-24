@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 public final class MarkedCell extends Cell {
     public MarkedCell(Coordinate coordinate, String value) {

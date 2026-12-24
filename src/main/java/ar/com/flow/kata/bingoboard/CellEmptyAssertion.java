@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 final class CellEmptyAssertion implements Assertion<Cell> {
     @Override

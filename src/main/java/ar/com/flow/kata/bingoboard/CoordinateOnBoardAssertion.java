@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 record CoordinateOnBoardAssertion(BingoBoard board) implements Assertion<Coordinate> {
     @Override

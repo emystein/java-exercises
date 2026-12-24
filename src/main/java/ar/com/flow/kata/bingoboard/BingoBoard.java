@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package ar.com.flow.kata.bingo;
+package ar.com.flow.kata.bingoboard;
 
 record UniqueValueAssertion(BingoBoard board) implements Assertion<String> {
     @Override
