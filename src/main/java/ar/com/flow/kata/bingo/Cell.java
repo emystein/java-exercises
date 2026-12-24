@@ -1,6 +1,6 @@
 package ar.com.flow.kata.bingo;
 
-public abstract sealed class Cell permits UnmarkedCell, MarkedCell {
+public abstract sealed class Cell permits EmptyCell, UnmarkedCell, MarkedCell {
     private final Coordinate coordinate;
     private final String value;
 
@@ -15,6 +15,10 @@ public abstract sealed class Cell permits UnmarkedCell, MarkedCell {
 
     public String value() {
         return value;
+    }
+
+    public boolean isPresent() {
+        return true;
     }
 
     public abstract boolean isMarked();

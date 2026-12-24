@@ -20,7 +20,7 @@ public class BingoBoard {
 
 	public boolean isMarked(Coordinate coordinate) {
 		Cell cell = board.getCellAt(coordinate);
-		return cell != null && cell.isMarked();
+		return cell.isPresent() && cell.isMarked();
 	}
 
 	public boolean isInitialized() {

@@ -1,11 +1,12 @@
 package ar.com.flow.kata.bingo;
 
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public abstract class BaseBingoBoard {
+    private static final Cell NO_MATCH = new EmptyCell(new Coordinate(-1, -1));
+
     protected final Cell[][] cellGrid;
 
     public abstract BaseBingoBoard defineCell(Coordinate coordinate, String value);
@@ -34,7 +35,7 @@ public abstract class BaseBingoBoard {
                 .stream()
                 .filter(cell -> cell.value().equals(value))
                 .findFirst()
-                .orElse(null);
+                .orElse(NO_MATCH);
     }
 
     public Set<Cell> allCells() {
@@ -47,11 +48,12 @@ public abstract class BaseBingoBoard {
     public Set<Cell> allFilledCells() {
         return allCells()
                 .stream()
-                .filter(Objects::nonNull)
+                .filter(Cell::isPresent)
                 .collect(Collectors.toSet());
     }
 
     public boolean allCellsAreFilled() {
-        return !allFilledCells().isEmpty() && allFilledCells().equals(allCells());
+        Set<Cell> cells = allCells();
+        return !cells.isEmpty() && cells.stream().allMatch(Cell::isPresent);
     }
 }
