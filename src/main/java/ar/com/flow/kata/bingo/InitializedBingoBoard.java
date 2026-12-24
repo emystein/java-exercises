@@ -17,9 +17,4 @@ public class InitializedBingoBoard extends BaseBingoBoard {
     public void markCell(int x, int y) {
         cells[x][y] = cells[x][y].mark();
     }
-
-    @Override
-    public boolean isInitialized() {
-        return true;
-    }
 }

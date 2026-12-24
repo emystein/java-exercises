@@ -15,16 +15,11 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
             throw new IllegalStateException(value + " already present at " + alreadyPresentCell.x() + "," + alreadyPresentCell.y());
         }
         addCell(new UnmarkedCell(x, y, value));
-        return isInitialized() ? new InitializedBingoBoard(getCells()) : this;
+        return allCellsAreFilled() ? new InitializedBingoBoard(getCells()) : this;
     }
 
     @Override
     public void markCell(int x, int y) {
         throw new IllegalStateException("board not initialized");
-    }
-
-    @Override
-    public boolean isInitialized() {
-        return allCellsAreFilled();
     }
 }

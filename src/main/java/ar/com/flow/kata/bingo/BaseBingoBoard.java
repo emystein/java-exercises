@@ -12,8 +12,6 @@ public abstract class BaseBingoBoard {
 
     public abstract void markCell(int x, int y);
 
-    public abstract boolean isInitialized();
-
     protected BaseBingoBoard(int width, int height) {
         this.cells = new Cell[width][height];
     }

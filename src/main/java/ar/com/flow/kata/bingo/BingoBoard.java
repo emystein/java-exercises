@@ -24,6 +24,6 @@ public class BingoBoard {
 	}
 
 	public boolean isInitialized() {
-		return board.isInitialized();
+		return board.allCellsAreFilled();
 	}
 }
