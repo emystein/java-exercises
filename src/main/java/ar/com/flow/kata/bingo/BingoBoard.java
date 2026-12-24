@@ -29,7 +29,7 @@ public class BingoBoard {
 		var cell = new UnmarkedCell(coordinate, value);
 		defineCellAssertions.check(cell);
 		addCell(cell);
-		initialized = allCells().allMatch(Cell::hasContent);
+		initialized = allCellsStream().allMatch(Cell::hasContent);
 	}
 
 	public void markCell(Coordinate coordinate) {
@@ -52,24 +52,24 @@ public class BingoBoard {
 	}
 
 	boolean containsCellAt(Coordinate coordinate) {
-		return allCells().anyMatch(cell -> cell.coordinate().equals(coordinate));
+		return allCellsStream().anyMatch(cell -> cell.coordinate().equals(coordinate));
 	}
 
 	public Optional<Cell> cellForValue(String value) {
-		return filledCells()
+		return filledCellsStream()
 				.filter(cell -> cell.value().equals(value))
 				.findFirst();
 	}
 
 	public Set<Cell> allFilledCells() {
-		return filledCells().collect(Collectors.toSet());
+		return filledCellsStream().collect(Collectors.toSet());
 	}
 
-	private Stream<Cell> filledCells() {
-		return allCells().filter(Cell::hasContent);
+	private Stream<Cell> filledCellsStream() {
+		return allCellsStream().filter(Cell::hasContent);
 	}
 
-	private Stream<Cell> allCells() {
+	private Stream<Cell> allCellsStream() {
 		return Arrays.stream(cellGrid).flatMap(Arrays::stream);
 	}
 
