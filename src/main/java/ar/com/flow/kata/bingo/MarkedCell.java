@@ -6,6 +6,11 @@ public final class MarkedCell extends Cell {
     }
 
     @Override
+    public boolean hasContent() {
+        return true;
+    }
+
+    @Override
     public boolean isMarked() {
         return true;
     }

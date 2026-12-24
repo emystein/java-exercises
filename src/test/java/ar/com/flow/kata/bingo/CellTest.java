@@ -10,7 +10,7 @@ class CellTest {
     void anEmptyCellIsAbsentAndCannotBeMarked() {
         Cell cell = new EmptyCell(new Coordinate(1, 2));
 
-        assertThat(cell.isPresent()).isFalse();
+        assertThat(cell.hasContent()).isFalse();
         assertThat(cell.isMarked()).isFalse();
         assertThatThrownBy(cell::mark).isInstanceOf(IllegalStateException.class);
     }
@@ -20,9 +20,9 @@ class CellTest {
         Cell cell = new UnmarkedCell(new Coordinate(1, 2), "42");
         Cell marked = cell.mark();
 
-        assertThat(cell.isPresent()).isTrue();
+        assertThat(cell.hasContent()).isTrue();
         assertThat(cell.isMarked()).isFalse();
-        assertThat(marked.isPresent()).isTrue();
+        assertThat(marked.hasContent()).isTrue();
         assertThat(marked.isMarked()).isTrue();
         assertThat(marked.coordinate()).isEqualTo(new Coordinate(1, 2));
         assertThat(marked.value()).isEqualTo("42");

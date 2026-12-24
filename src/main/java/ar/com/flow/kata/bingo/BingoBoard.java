@@ -1,6 +1,7 @@
 package ar.com.flow.kata.bingo;
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -9,8 +10,6 @@ import java.util.stream.Stream;
  * https://github.com/sammancoaching/Bingo-Refactoring-Kata
  */
 public class BingoBoard {
-	private static final Cell NO_MATCH = new EmptyCell(new Coordinate(-1, -1));
-
 	private final Cell[][] cellGrid;
 	private boolean initialized;
 
@@ -27,15 +26,15 @@ public class BingoBoard {
 		if (isInitialized()) {
 			throw new IllegalStateException("cell already defined");
 		}
-		if (getCellAt(coordinate).isPresent()) {
+		if (getCellAt(coordinate).hasContent()) {
 			throw new IllegalStateException("Cell already defined");
 		}
-		Cell alreadyPresentCell = cellForValue(value);
+		var alreadyPresentCell = cellForValue(value);
 		if (alreadyPresentCell.isPresent()) {
 			throw new IllegalStateException("Value already present at Cell: " + alreadyPresentCell);
 		}
 		addCell(new UnmarkedCell(coordinate, value));
-		initialized = allCells().allMatch(Cell::isPresent);
+		initialized = allCells().allMatch(Cell::hasContent);
 	}
 
 	public void markCell(Coordinate coordinate) {
@@ -46,8 +45,8 @@ public class BingoBoard {
 	}
 
 	public boolean isMarked(Coordinate coordinate) {
-		Cell cell = getCellAt(coordinate);
-		return cell.isPresent() && cell.isMarked();
+		var cell = getCellAt(coordinate);
+		return cell.hasContent() && cell.isMarked();
 	}
 
 	public boolean isInitialized() {
@@ -55,14 +54,20 @@ public class BingoBoard {
 	}
 
 	public Cell getCellAt(Coordinate coordinate) {
+		if (!containsCellAt(coordinate)) {
+			throw new IllegalStateException("Cell not defined");
+		}
 		return cellGrid[coordinate.x()][coordinate.y()];
 	}
 
-	public Cell cellForValue(String value) {
+    private boolean containsCellAt(Coordinate coordinate) {
+        return allCells().anyMatch(cell -> cell.coordinate().equals(coordinate));
+    }
+
+    public Optional<Cell> cellForValue(String value) {
 		return filledCells()
 				.filter(cell -> cell.value().equals(value))
-				.findFirst()
-				.orElse(NO_MATCH);
+				.findFirst();
 	}
 
 	public Set<Cell> allFilledCells() {
@@ -70,7 +75,7 @@ public class BingoBoard {
 	}
 
 	private Stream<Cell> filledCells() {
-		return allCells().filter(Cell::isPresent);
+		return allCells().filter(Cell::hasContent);
 	}
 
 	private Stream<Cell> allCells() {

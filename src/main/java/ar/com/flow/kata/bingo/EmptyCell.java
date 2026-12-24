@@ -6,7 +6,7 @@ public final class EmptyCell extends Cell {
     }
 
     @Override
-    public boolean isPresent() {
+    public boolean hasContent() {
         return false;
     }
 

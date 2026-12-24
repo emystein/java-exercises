@@ -17,9 +17,7 @@ public abstract sealed class Cell permits EmptyCell, UnmarkedCell, MarkedCell {
         return value;
     }
 
-    public boolean isPresent() {
-        return true;
-    }
+    public abstract boolean hasContent();
 
     public abstract boolean isMarked();
 

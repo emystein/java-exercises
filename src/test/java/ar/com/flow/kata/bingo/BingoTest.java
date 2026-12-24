@@ -2,6 +2,7 @@ package ar.com.flow.kata.bingo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +36,13 @@ class BingoTest {
 	}
 
 	@Test
+	void aCellAtCoordinateOutsideTheBoardShouldNotBeDefined() {
+		board = new BingoBoard(2, 2);
+		Coordinate coordinateOutsideTheBoard = new Coordinate(-1, -1);
+		assertThrows(IllegalStateException.class, () -> board.getCellAt(coordinateOutsideTheBoard));
+	}
+
+	@Test
 	void onlyDefinedCellsCountAsFilledEvenWhenTheValueIsAnEmptyString() {
 		board = new BingoBoard(2, 1);
 		Coordinate coordinate = new Coordinate(1, 0);
@@ -42,7 +50,8 @@ class BingoTest {
 
 		assertThat(board.isInitialized()).isFalse();
 		assertThat(board.allFilledCells()).containsExactly(board.getCellAt(coordinate));
-		assertThat(board.cellForValue("")).isEqualTo(board.getCellAt(coordinate));
+		assertThat(board.cellForValue("")).isPresent();
+		assertThat(board.cellForValue("").get()).isEqualTo(board.getCellAt(coordinate));
 		assertThat(board.cellForValue("missing").isPresent()).isFalse();
 		assertThatThrownBy(() -> board.defineCell(coordinate, "42"))
 				.isInstanceOf(IllegalStateException.class)
