@@ -12,7 +12,7 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
         }
         var alreadyPresentCell = cellForValue(value);
         if (alreadyPresentCell != null) {
-            throw new IllegalStateException("Cell already present: " + alreadyPresentCell);
+            throw new IllegalStateException("Value already present at Cell: " + alreadyPresentCell);
         }
         addCell(new UnmarkedCell(x, y, value));
         if (allCellsAreFilled()) {

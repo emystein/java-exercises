@@ -55,7 +55,7 @@ class BingoTest {
 		board.defineCell(0, 1, anyValue);
 		assertThatThrownBy(() -> board.defineCell(1, 0, anyValue)) //
 				.isInstanceOf(RuntimeException.class) //
-				.hasMessageContaining("Cell already present");
+				.hasMessageContaining("Value already present at Cell:");
 	}
 
 	@Test
