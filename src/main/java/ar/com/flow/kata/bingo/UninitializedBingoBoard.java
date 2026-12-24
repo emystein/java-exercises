@@ -2,7 +2,7 @@ package ar.com.flow.kata.bingo;
 
 public class UninitializedBingoBoard extends BaseBingoBoard {
     public UninitializedBingoBoard(int width, int height) {
-        super(width, height);
+        super(new Cell[width][height]);
     }
 
     @Override

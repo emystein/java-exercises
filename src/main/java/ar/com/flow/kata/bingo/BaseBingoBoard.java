@@ -12,10 +12,6 @@ public abstract class BaseBingoBoard {
 
     public abstract void markCell(int x, int y);
 
-    protected BaseBingoBoard(int width, int height) {
-        this.cells = new Cell[width][height];
-    }
-
     protected BaseBingoBoard(Cell[][] cells) {
         this.cells = cells;
     }
