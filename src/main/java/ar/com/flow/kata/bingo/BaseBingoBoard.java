@@ -17,7 +17,7 @@ public abstract class BaseBingoBoard {
         this.cells = cells;
     }
 
-    public abstract void defineCell(int x, int y, String value);
+    public abstract BaseBingoBoard defineCell(int x, int y, String value);
 
     public Cell[][] getCells() {
         return cells;

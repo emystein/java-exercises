@@ -11,10 +11,7 @@ public class BingoBoard {
 	}
 
 	public void defineCell(int x, int y, String value) {
-		board.defineCell(x, y, value);
-		if (board.isInitialized()) {
-            board = new InitializedBingoBoard(board.getCells());
-		}
+		board = board.defineCell(x, y, value);
 	}
 
 	public void markCell(int x, int y) {

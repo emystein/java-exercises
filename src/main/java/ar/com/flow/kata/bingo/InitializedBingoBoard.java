@@ -6,7 +6,7 @@ public class InitializedBingoBoard extends BaseBingoBoard {
     }
 
     @Override
-    public void defineCell(int x, int y, String value) {
+    public BaseBingoBoard defineCell(int x, int y, String value) {
         throw new IllegalStateException("cell already defined");
     }
 
