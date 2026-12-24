@@ -2,7 +2,6 @@ package ar.com.flow.kata.bingo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +38,9 @@ class BingoTest {
 	void aCellAtCoordinateOutsideTheBoardShouldNotBeDefined() {
 		board = new BingoBoard(2, 2);
 		Coordinate coordinateOutsideTheBoard = new Coordinate(-1, -1);
-		assertThrows(IllegalStateException.class, () -> board.getCellAt(coordinateOutsideTheBoard));
+		assertThatThrownBy(() -> board.getCellAt(coordinateOutsideTheBoard))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Cell not defined");
 	}
 
 	@Test
@@ -82,9 +83,23 @@ class BingoTest {
 		Coordinate coordinate = new Coordinate(0, 0);
 		board = new BingoBoard(1, 1);
 		board.defineCell(coordinate, anyValue);
-		assertThatThrownBy(() -> board.defineCell(coordinate, anyValue)) //
-				.isInstanceOf(RuntimeException.class) //
-				.hasMessageContaining("already defined");
+		assertThatThrownBy(() -> board.defineCell(coordinate, anyValue))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Board already initialized");
+	}
+
+	@Test
+	void definingACellChecksTheCoordinateAndItsContentsBeforeTheValue() {
+		board = new BingoBoard(2, 1);
+		Coordinate first = new Coordinate(0, 0);
+		board.defineCell(first, "42");
+
+		assertThatThrownBy(() -> board.defineCell(new Coordinate(2, 0), "42"))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Cell not defined");
+		assertThatThrownBy(() -> board.defineCell(first, "42"))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Cell already defined");
 	}
 
 	@Test
@@ -92,17 +107,35 @@ class BingoTest {
 		String anyValue = "42";
 		board = new BingoBoard(2, 2);
 		board.defineCell(new Coordinate(0, 1), anyValue);
-		assertThatThrownBy(() -> board.defineCell(new Coordinate(1, 0), anyValue)) //
-				.isInstanceOf(RuntimeException.class) //
-				.hasMessageContaining("Value already present at Cell:");
+		assertThatThrownBy(() -> board.defineCell(new Coordinate(1, 0), anyValue))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Value already present at Cell: " + board.cellForValue(anyValue));
+		assertThat(board.getCellAt(new Coordinate(1, 0)).hasContent()).isFalse();
 	}
 
 	@Test
 	void aNonInitializedBoardCannotBeMarked() {
 		board = new BingoBoard(1, 1);
-		assertThatThrownBy(() -> board.markCell(new Coordinate(0, 0))) //
-				.isInstanceOf(RuntimeException.class) //
-				.hasMessageContaining("not initialized");
+		assertThatThrownBy(() -> board.markCell(new Coordinate(0, 0)))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Board not initialized");
+	}
+
+	@Test
+	void boardStateIsCheckedBeforeLookingUpTheCoordinate() {
+		board = new BingoBoard(1, 1);
+		Coordinate outside = new Coordinate(1, 0);
+		assertThatThrownBy(() -> board.markCell(outside))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Board not initialized");
+
+		board.defineCell(new Coordinate(0, 0), "42");
+		assertThatThrownBy(() -> board.defineCell(outside, "7"))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Board already initialized");
+		assertThatThrownBy(() -> board.markCell(outside))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessage("Cell not defined");
 	}
 
 	@Test

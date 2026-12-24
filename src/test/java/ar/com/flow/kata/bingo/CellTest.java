@@ -12,7 +12,9 @@ class CellTest {
 
         assertThat(cell.hasContent()).isFalse();
         assertThat(cell.isMarked()).isFalse();
-        assertThatThrownBy(cell::mark).isInstanceOf(IllegalStateException.class);
+        assertThatThrownBy(cell::mark)
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("Cannot mark an empty cell");
     }
 
     @Test

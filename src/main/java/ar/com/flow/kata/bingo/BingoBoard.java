@@ -11,6 +11,9 @@ import java.util.stream.Stream;
  */
 public class BingoBoard {
 	private final Cell[][] cellGrid;
+	private final Assertion<Cell> defineCellAssertions = new DefineCellAssertions(this);
+	private final Assertion<BingoBoard> boardInitialized = new BoardInitializedAssertion();
+	private final Assertion<Coordinate> coordinateOnBoard = new CoordinateOnBoardAssertion(this);
 	private boolean initialized;
 
 	public BingoBoard(int width, int height) {
@@ -23,24 +26,14 @@ public class BingoBoard {
 	}
 
 	public void defineCell(Coordinate coordinate, String value) {
-		if (isInitialized()) {
-			throw new IllegalStateException("cell already defined");
-		}
-		if (getCellAt(coordinate).hasContent()) {
-			throw new IllegalStateException("Cell already defined");
-		}
-		var alreadyPresentCell = cellForValue(value);
-		if (alreadyPresentCell.isPresent()) {
-			throw new IllegalStateException("Value already present at Cell: " + alreadyPresentCell);
-		}
-		addCell(new UnmarkedCell(coordinate, value));
+		var cell = new UnmarkedCell(coordinate, value);
+		defineCellAssertions.check(cell);
+		addCell(cell);
 		initialized = allCells().allMatch(Cell::hasContent);
 	}
 
 	public void markCell(Coordinate coordinate) {
-		if (!isInitialized()) {
-			throw new IllegalStateException("Board not initialized");
-		}
+		boardInitialized.check(this);
 		addCell(getCellAt(coordinate).mark());
 	}
 
@@ -54,17 +47,15 @@ public class BingoBoard {
 	}
 
 	public Cell getCellAt(Coordinate coordinate) {
-		if (!containsCellAt(coordinate)) {
-			throw new IllegalStateException("Cell not defined");
-		}
+		coordinateOnBoard.check(coordinate);
 		return cellGrid[coordinate.x()][coordinate.y()];
 	}
 
-    private boolean containsCellAt(Coordinate coordinate) {
-        return allCells().anyMatch(cell -> cell.coordinate().equals(coordinate));
-    }
+	boolean containsCellAt(Coordinate coordinate) {
+		return allCells().anyMatch(cell -> cell.coordinate().equals(coordinate));
+	}
 
-    public Optional<Cell> cellForValue(String value) {
+	public Optional<Cell> cellForValue(String value) {
 		return filledCells()
 				.filter(cell -> cell.value().equals(value))
 				.findFirst();
