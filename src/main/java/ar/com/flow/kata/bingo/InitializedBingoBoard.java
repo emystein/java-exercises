@@ -15,6 +15,6 @@ public class InitializedBingoBoard extends BaseBingoBoard {
 
     @Override
     public void markCell(int x, int y) {
-        cells[x][y] = cells[x][y].mark();
+        cellGrid[x][y] = cellGrid[x][y].mark();
     }
 }

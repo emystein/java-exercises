@@ -16,7 +16,7 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
         }
         addCell(new UnmarkedCell(x, y, value));
         if (allCellsAreFilled()) {
-            return new InitializedBingoBoard(getCells());
+            return new InitializedBingoBoard(getCellGrid());
         } else {
             return this;
         }

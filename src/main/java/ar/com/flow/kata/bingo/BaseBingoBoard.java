@@ -6,33 +6,26 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public abstract class BaseBingoBoard {
-    protected final Cell[][] cells;
+    protected final Cell[][] cellGrid;
 
     public abstract BaseBingoBoard defineCell(int x, int y, String value);
 
     public abstract void markCell(int x, int y);
 
-    protected BaseBingoBoard(Cell[][] cells) {
-        this.cells = cells;
+    public BaseBingoBoard(Cell[][] cellGrid) {
+        this.cellGrid = cellGrid;
     }
 
     public void addCell(Cell cellToAdd) {
-        cells[cellToAdd.x()][cellToAdd.y()] = cellToAdd;
+        cellGrid[cellToAdd.x()][cellToAdd.y()] = cellToAdd;
     }
 
-    public Cell[][] getCells() {
-        return cells;
+    public Cell[][] getCellGrid() {
+        return cellGrid;
     }
 
     public Cell getCellAt(int x, int y) {
-        return cells[x][y];
-    }
-
-    public Set<String> getValues() {
-        return allFilledCells()
-                .stream()
-                .map(Cell::value)
-                .collect(Collectors.toSet());
+        return cellGrid[x][y];
     }
 
     public Cell cellForValue(String value) {
@@ -45,7 +38,7 @@ public abstract class BaseBingoBoard {
 
     public Set<Cell> allCells() {
         return Arrays
-                .stream(cells)
+                .stream(cellGrid)
                 .flatMap(Arrays::stream)
                 .collect(Collectors.toSet());
     }
