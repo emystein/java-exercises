@@ -7,16 +7,15 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
 
     @Override
     public BaseBingoBoard defineCell(int x, int y, String value) {
-        if (cells[x][y] != null) {
+        if (getCellAt(x, y) != null) {
             throw new IllegalStateException("cell already defined");
         }
         var alreadyPresentCell = cellForValue(value);
         if (alreadyPresentCell != null) {
             throw new IllegalStateException(value + " already present at " + alreadyPresentCell.x() + "," + alreadyPresentCell.y());
         }
-        cells[x][y] = new UnmarkedCell(x, y, value);
-
-        return isInitialized() ? new InitializedBingoBoard(cells) : this;
+        addCell(new UnmarkedCell(x, y, value));
+        return isInitialized() ? new InitializedBingoBoard(getCells()) : this;
     }
 
     @Override

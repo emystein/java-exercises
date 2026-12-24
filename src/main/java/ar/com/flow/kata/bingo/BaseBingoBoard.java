@@ -22,6 +22,10 @@ public abstract class BaseBingoBoard {
         this.cells = cells;
     }
 
+    public void addCell(Cell cellToAdd) {
+        cells[cellToAdd.x()][cellToAdd.y()] = cellToAdd;
+    }
+
     public Cell[][] getCells() {
         return cells;
     }
