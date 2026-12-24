@@ -28,7 +28,7 @@ class BingoTest {
 		for (int x = 0; x < 2; x++) {
 			for (int y = 0; y < 3; y++) {
 				Coordinate coordinate = new Coordinate(x, y);
-				assertThat(board.getCellAt(coordinate)).isEqualTo(new EmptyCell(coordinate));
+				assertThat(board.cellAt(coordinate)).isEqualTo(new EmptyCell(coordinate));
 			}
 		}
 		assertThat(board.allFilledCells()).isEmpty();
@@ -38,7 +38,7 @@ class BingoTest {
 	void aCellAtCoordinateOutsideTheBoardShouldNotBeDefined() {
 		board = new BingoBoard(2, 2);
 		Coordinate coordinateOutsideTheBoard = new Coordinate(-1, -1);
-		assertThatThrownBy(() -> board.getCellAt(coordinateOutsideTheBoard))
+		assertThatThrownBy(() -> board.cellAt(coordinateOutsideTheBoard))
 				.isInstanceOf(IllegalStateException.class)
 				.hasMessage("Cell not defined");
 	}
@@ -50,9 +50,9 @@ class BingoTest {
 		board.defineCell(coordinate, "");
 
 		assertThat(board.isInitialized()).isFalse();
-		assertThat(board.allFilledCells()).containsExactly(board.getCellAt(coordinate));
+		assertThat(board.allFilledCells()).containsExactly(board.cellAt(coordinate));
 		assertThat(board.cellForValue("")).isPresent();
-		assertThat(board.cellForValue("").get()).isEqualTo(board.getCellAt(coordinate));
+		assertThat(board.cellForValue("").get()).isEqualTo(board.cellAt(coordinate));
 		assertThat(board.cellForValue("missing").isPresent()).isFalse();
 		assertThatThrownBy(() -> board.defineCell(coordinate, "42"))
 				.isInstanceOf(IllegalStateException.class)
@@ -110,7 +110,7 @@ class BingoTest {
 		assertThatThrownBy(() -> board.defineCell(new Coordinate(1, 0), anyValue))
 				.isInstanceOf(IllegalStateException.class)
 				.hasMessage("Value already present at Cell: " + board.cellForValue(anyValue));
-		assertThat(board.getCellAt(new Coordinate(1, 0)).hasContent()).isFalse();
+		assertThat(board.cellAt(new Coordinate(1, 0)).hasContent()).isFalse();
 	}
 
 	@Test

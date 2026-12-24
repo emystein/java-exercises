@@ -34,19 +34,18 @@ public class BingoBoard {
 
 	public void markCell(Coordinate coordinate) {
 		boardInitialized.check(this);
-		addCell(getCellAt(coordinate).mark());
+		addCell(cellAt(coordinate).mark());
 	}
 
 	public boolean isMarked(Coordinate coordinate) {
-		var cell = getCellAt(coordinate);
-		return cell.hasContent() && cell.isMarked();
+        return cellAt(coordinate).isMarked();
 	}
 
 	public boolean isInitialized() {
 		return initialized;
 	}
 
-	public Cell getCellAt(Coordinate coordinate) {
+	public Cell cellAt(Coordinate coordinate) {
 		coordinateOnBoard.check(coordinate);
 		return cellGrid[coordinate.x()][coordinate.y()];
 	}

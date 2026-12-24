@@ -14,7 +14,7 @@ final class DefineCellAssertions implements Assertion<Cell> {
     @Override
     public void check(Cell cell) {
         boardNotInitialized.check(board);
-        cellEmpty.check(board.getCellAt(cell.coordinate()));
+        cellEmpty.check(board.cellAt(cell.coordinate()));
         uniqueValue.check(cell.value());
     }
 }
