@@ -10,12 +10,9 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
         if (cells[x][y] != null) {
             throw new IllegalStateException("cell already defined");
         }
-        for (int c = 0; c < cells.length; c++) {
-            for (int r = 0; r < cells[c].length; r++) {
-                Cell cell = cells[c][r];
-                if (cell != null && value.equals(cell.value()))
-                    throw new IllegalStateException(value + " already present at " + c + "," + r);
-            }
+        var alreadyPresentCell = cellForValue(value);
+        if (alreadyPresentCell != null) {
+            throw new IllegalStateException(value + " already present at " + alreadyPresentCell.x() + "," + alreadyPresentCell.y());
         }
         cells[x][y] = new UnmarkedCell(x, y, value);
 
@@ -29,12 +26,6 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
 
     @Override
     public boolean isInitialized() {
-        for (Cell[] row : cells) {
-            for (Cell col : row) {
-                if (col == null)
-                    return false;
-            }
-        }
-        return true;
+        return allCellsAreFilled();
     }
 }

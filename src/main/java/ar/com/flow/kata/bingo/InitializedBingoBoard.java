@@ -3,6 +3,9 @@ package ar.com.flow.kata.bingo;
 public class InitializedBingoBoard extends BaseBingoBoard {
     public InitializedBingoBoard(Cell[][] cells) {
         super(cells);
+        if (!allCellsAreFilled()) {
+            throw new IllegalStateException("board not initialized");
+        }
     }
 
     @Override
