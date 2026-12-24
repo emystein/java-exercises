@@ -15,7 +15,7 @@ public class BingoBoard {
 	}
 
 	public void markCell(int x, int y) {
-		board.markCell(x, y);
+		board.markCellAt(x, y);
 	}
 
 	public boolean isMarked(int x, int y) {

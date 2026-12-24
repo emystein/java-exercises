@@ -23,7 +23,7 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
     }
 
     @Override
-    public void markCell(int x, int y) {
+    public void markCellAt(int x, int y) {
         throw new IllegalStateException("Board not initialized");
     }
 }

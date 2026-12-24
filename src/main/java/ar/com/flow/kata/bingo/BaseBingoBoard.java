@@ -10,7 +10,7 @@ public abstract class BaseBingoBoard {
 
     public abstract BaseBingoBoard defineCell(int x, int y, String value);
 
-    public abstract void markCell(int x, int y);
+    public abstract void markCellAt(int x, int y);
 
     public BaseBingoBoard(Cell[][] cellGrid) {
         this.cellGrid = cellGrid;
