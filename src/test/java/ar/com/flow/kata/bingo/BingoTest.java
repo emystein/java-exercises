@@ -22,6 +22,12 @@ class BingoTest {
 	}
 
 	@Test
+	void aBoardRejectsNegativeDimensions() {
+		assertThatThrownBy(() -> new BingoBoard(-1, 1)).isInstanceOf(NegativeArraySizeException.class);
+		assertThatThrownBy(() -> new BingoBoard(0, -1)).isInstanceOf(NegativeArraySizeException.class);
+	}
+
+	@Test
 	void aNewBoardHasAnEmptyCellAtEachCoordinate() {
 		board = new BingoBoard(2, 3);
 
