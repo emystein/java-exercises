@@ -8,7 +8,7 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
     @Override
     public BaseBingoBoard defineCell(int x, int y, String value) {
         if (getCellAt(x, y) != null) {
-            throw new IllegalStateException("cell already defined");
+            throw new IllegalStateException("Cell already defined");
         }
         var alreadyPresentCell = cellForValue(value);
         if (alreadyPresentCell != null) {
@@ -24,6 +24,6 @@ public class UninitializedBingoBoard extends BaseBingoBoard {
 
     @Override
     public void markCell(int x, int y) {
-        throw new IllegalStateException("board not initialized");
+        throw new IllegalStateException("Board not initialized");
     }
 }
