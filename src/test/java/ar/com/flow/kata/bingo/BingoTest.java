@@ -23,28 +23,28 @@ class BingoTest {
 
 	@Test
 	void aNewBoardHasAnEmptyCellAtEachCoordinate() {
-		var grid = new UninitializedBingoBoard(2, 3);
+		board = new BingoBoard(2, 3);
 
 		for (int x = 0; x < 2; x++) {
 			for (int y = 0; y < 3; y++) {
 				Coordinate coordinate = new Coordinate(x, y);
-				assertThat(grid.getCellAt(coordinate)).isEqualTo(new EmptyCell(coordinate));
+				assertThat(board.getCellAt(coordinate)).isEqualTo(new EmptyCell(coordinate));
 			}
 		}
-		assertThat(grid.allFilledCells()).isEmpty();
+		assertThat(board.allFilledCells()).isEmpty();
 	}
 
 	@Test
 	void onlyDefinedCellsCountAsFilledEvenWhenTheValueIsAnEmptyString() {
-		var grid = new UninitializedBingoBoard(2, 1);
+		board = new BingoBoard(2, 1);
 		Coordinate coordinate = new Coordinate(1, 0);
-		grid.defineCell(coordinate, "");
+		board.defineCell(coordinate, "");
 
-		assertThat(grid.allCellsAreFilled()).isFalse();
-		assertThat(grid.allFilledCells()).containsExactly(grid.getCellAt(coordinate));
-		assertThat(grid.cellForValue("")).isEqualTo(grid.getCellAt(coordinate));
-		assertThat(grid.cellForValue("missing").isPresent()).isFalse();
-		assertThatThrownBy(() -> grid.defineCell(coordinate, "42"))
+		assertThat(board.isInitialized()).isFalse();
+		assertThat(board.allFilledCells()).containsExactly(board.getCellAt(coordinate));
+		assertThat(board.cellForValue("")).isEqualTo(board.getCellAt(coordinate));
+		assertThat(board.cellForValue("missing").isPresent()).isFalse();
+		assertThatThrownBy(() -> board.defineCell(coordinate, "42"))
 				.isInstanceOf(IllegalStateException.class)
 				.hasMessageContaining("already defined");
 	}
@@ -94,6 +94,23 @@ class BingoTest {
 		assertThatThrownBy(() -> board.markCell(new Coordinate(0, 0))) //
 				.isInstanceOf(RuntimeException.class) //
 				.hasMessageContaining("not initialized");
+	}
+
+	@Test
+	void aDefinedCellCanOnlyBeMarkedOnceTheBoardIsFull() {
+		Coordinate first = new Coordinate(0, 0);
+		board = new BingoBoard(1, 2);
+		board.defineCell(first, "7");
+
+		assertThatThrownBy(() -> board.markCell(first))
+				.isInstanceOf(IllegalStateException.class)
+				.hasMessageContaining("not initialized");
+		assertThat(board.isMarked(first)).isFalse();
+
+		board.defineCell(new Coordinate(0, 1), "42");
+		board.markCell(first);
+		assertThat(board.isMarked(first)).isTrue();
+		assertThat(board.isInitialized()).isTrue();
 	}
 
 	@Test
