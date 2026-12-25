@@ -6,8 +6,8 @@ public class Dashboard {
     private final List<Button> buttons;
     private List<ButtonListener> buttonListeners;
 
-    public Dashboard(List<Button> buttons) {
-        this.buttons = buttons;
+    public Dashboard(Button... buttons) {
+        this.buttons = List.of(buttons);
     }
 
     public void setListener(ButtonListener... buttonListeners) {
