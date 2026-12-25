@@ -4,17 +4,19 @@ import java.util.List;
 
 public class Dashboard {
     private final List<Button> buttons;
-    private ButtonListener listener;
+    private List<ButtonListener> listeners;
 
     public Dashboard(List<Button> buttons) {
         this.buttons = buttons;
     }
 
-    public void setListener(ButtonListener listener) {
-        this.listener = listener;
+    public void setListener(ButtonListener... listener) {
+        this.listeners = List.of(listener);
     }
 
     public void push(Button button) {
-        listener.onSignal(button.emitSignal());
+        for (ButtonListener listener : listeners) {
+            listener.onSignal(button.emitSignal());
+        }
     }
 }
