@@ -16,37 +16,48 @@ public class LiftTest {
     private Dashboard dashboard;
     private Button openDoorButton = new OpenDoorButton();
     private Button closeDoorButton = new CloseDoorButton();
-    private Map<Signal, SignalHandler> signalHandlers = new HashMap<>();
+    private Button firstFloorButton = new FloorButton(1);
+    private Button secondFloorButton = new FloorButton(2);
+    private Map<SignalKey, SignalHandler> signalHandlers = new HashMap<>();
 
     @BeforeEach
     public void setUp() {
         buttons.add(openDoorButton);
         buttons.add(closeDoorButton);
-        signalHandlers.put(Signal.DOOR_OPEN_REQUESTED, new DoorOpenRequestedHandler());
-        signalHandlers.put(Signal.DOOR_CLOSE_REQUESTED, new DoorCloseRequestedHandler());
+        buttons.add(firstFloorButton);
+        buttons.add(secondFloorButton);
+        signalHandlers.put(SignalKey.DOOR_OPEN_REQUESTED, new DoorOpenRequestedHandler());
+        signalHandlers.put(SignalKey.DOOR_CLOSE_REQUESTED, new DoorCloseRequestedHandler());
+        signalHandlers.put(SignalKey.FLOOR_REQUESTED, new FloorRequestedHandler());
         dashboard = new Dashboard(buttons);
         lift = new Lift(dashboard, signalHandlers);
     }
 
     @Test
     public void startsAtFirstFloorWithTheDoorOpen() {
-        assertThat(lift.getFloor()).isEqualTo(0);
-        assertThat(lift.isOpen()).isTrue();
+        assertThat(lift.getFloor()).isEqualTo(1);
+        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
     }
 
     @Test
     public void closeTheDoorWhenCloseButtonIsPushedInTheDashboard() {
-        assertThat(lift.isClosed()).isFalse();
         dashboard.push(closeDoorButton);
-        assertThat(lift.isClosed()).isTrue();
+        assertThat(lift.doorState()).isEqualTo(DoorState.CLOSED);
     }
 
     @Test
-    public void openTheDoorWhenCloseButtonIsPushedInTheDashboard() {
+    public void openTheDoorWhenOpenButtonIsPushedInTheDashboard() {
         dashboard.push(closeDoorButton);
         dashboard.push(openDoorButton);
-        assertThat(lift.isOpen()).isTrue();
-        assertThat(lift.isClosed()).isFalse();
+        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
+    }
+
+    @Test
+    public void moveToRequestedFloor() {
+        assertThat(lift.getFloor()).isEqualTo(1);
+        dashboard.push(secondFloorButton);
+        assertThat(lift.getFloor()).isEqualTo(2);
+        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
     }
 
 //    @Test

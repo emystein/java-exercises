@@ -4,11 +4,11 @@ import java.util.Map;
 
 public class Lift implements ButtonListener {
     private final Dashboard dashboard;
-    private final Map<Signal, SignalHandler> signalHandlers;
-    private int floor;
-    private boolean isOpen = true;
+    private final Map<SignalKey, SignalHandler> signalHandlers;
+    private int floor = 1;
+    private DoorState doorState = DoorState.OPEN;
 
-    public Lift(Dashboard dashboard, Map<Signal, SignalHandler> signalHandlers) {
+    public Lift(Dashboard dashboard, Map<SignalKey, SignalHandler> signalHandlers) {
         this.dashboard = dashboard;
         this.dashboard.setListener(this);
         this.signalHandlers = signalHandlers;
@@ -18,23 +18,25 @@ public class Lift implements ButtonListener {
         return floor;
     }
 
-    public boolean isOpen() {
-        return isOpen;
-    }
-
-    public boolean isClosed() {
-        return !isOpen;
-    }
-
     public void openDoor() {
-        isOpen = true;
+        doorState = DoorState.OPEN;
     }
 
     public void closeDoor() {
-        isOpen = false;
+        doorState = DoorState.CLOSED;
     }
 
     public void onSignal(Signal signal) {
-        signalHandlers.get(signal).actOn(this);
+        SignalHandler signalHandler = signalHandlers.get(signal.key());
+        signalHandler.setSignal(signal);
+        signalHandler.actOn(this);
+    }
+
+    public DoorState doorState() {
+        return doorState;
+    }
+
+    public void travelToFloor(int requestedFloor) {
+        floor = requestedFloor;
     }
 }
