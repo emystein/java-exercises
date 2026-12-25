@@ -8,6 +8,8 @@ public class FloorRequestedHandler implements SignalHandler {
     }
 
     public void actOn(Lift lift) {
-        lift.travelToFloor(signal.value());
+        lift.closeDoor();
+        lift.moveToFloor(signal.value());
+        lift.openDoor();
     }
 }

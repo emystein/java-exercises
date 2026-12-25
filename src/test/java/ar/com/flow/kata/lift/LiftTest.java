@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class LiftTest {
     private Lift lift;
@@ -58,6 +59,12 @@ public class LiftTest {
         dashboard.push(secondFloorButton);
         assertThat(lift.getFloor()).isEqualTo(2);
         assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
+    }
+
+    @Test
+    public void cantMoveToRequestedFloorWhileDoorsAreOpen() {
+        lift.openDoor();
+        assertThrows(IllegalStateException.class, () -> lift.moveToFloor(2));
     }
 
 //    @Test

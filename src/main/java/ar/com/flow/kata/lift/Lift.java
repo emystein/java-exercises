@@ -36,7 +36,10 @@ public class Lift implements ButtonListener {
         return doorState;
     }
 
-    public void travelToFloor(int requestedFloor) {
+    public void moveToFloor(int requestedFloor) {
+        if (doorState == DoorState.OPEN) {
+            throw new IllegalStateException("Can't move with doors open");
+        }
         floor = requestedFloor;
     }
 }
