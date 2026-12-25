@@ -7,7 +7,7 @@ public class FloorButton implements Button {
         this.floor = floor;
     }
 
-    public Signal emitSignal() {
+    public Signal push() {
         return Signal.FLOOR_REQUESTED(floor);
     }
 }

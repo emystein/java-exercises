@@ -16,7 +16,7 @@ public class Dashboard {
 
     public void push(Button button) {
         for (ButtonListener listener : buttonListeners) {
-            listener.onSignal(button.emitSignal());
+            listener.onSignal(button.push());
         }
     }
 }
