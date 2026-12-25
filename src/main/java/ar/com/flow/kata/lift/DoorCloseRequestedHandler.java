@@ -1,7 +1,7 @@
 package ar.com.flow.kata.lift;
 
 public class DoorCloseRequestedHandler implements SignalHandler {
-    public void actOn(GignalOnLift signalOnLift) {
+    public void actOn(SignalOnLift signalOnLift) {
         signalOnLift.lift().closeDoor();
     }
 }
