@@ -3,9 +3,7 @@ package ar.com.flow.kata.lift;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -30,9 +28,10 @@ public class LiftTest {
     }
 
     @Test
-    public void startsAtFirstFloorWithTheDoorOpen() {
+    public void initialState() {
         assertThat(lift.getFloor()).isEqualTo(1);
         assertThat(lift.getDoorState()).isEqualTo(DoorState.OPEN);
+        assertThat(lift.getDirection()).isEqualTo(Direction.UP);
     }
 
     @Test
