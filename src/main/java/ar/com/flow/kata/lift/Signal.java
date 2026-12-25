@@ -13,7 +13,10 @@ public record Signal(SignalKey key, int value) {
         return new Signal(SignalKey.FLOOR_REQUESTED, floor);
     }
 
-    @Override
+    public boolean hasKey(SignalKey key) {
+        return key.equals(this.key);
+    }
+
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
 
@@ -21,7 +24,6 @@ public record Signal(SignalKey key, int value) {
         return key == signal1.key;
     }
 
-    @Override
     public int hashCode() {
         return key.hashCode();
     }

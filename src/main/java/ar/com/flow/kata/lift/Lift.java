@@ -1,15 +1,15 @@
 package ar.com.flow.kata.lift;
 
-import java.util.Map;
+import java.util.List;
 
 public class Lift implements SignalListener {
     private final Dashboard dashboard;
-    private final Map<SignalKey, SignalHandler> signalHandlers;
+    private final List<SignalHandler> signalHandlers;
     private int floor = 1;
     private DoorState doorState = DoorState.OPEN;
     private Direction direction =  Direction.UP;
 
-    public Lift(Dashboard dashboard, Map<SignalKey, SignalHandler> signalHandlers) {
+    public Lift(Dashboard dashboard, List<SignalHandler> signalHandlers) {
         this.dashboard = dashboard;
         this.dashboard.addListener(this);
         this.signalHandlers = signalHandlers;
@@ -28,8 +28,10 @@ public class Lift implements SignalListener {
     }
 
     public void onSignal(Signal signal) {
-        SignalHandler signalHandler = signalHandlers.get(signal.key());
-        signalHandler.actOn(new SignalOnLift(signal, this));
+        signalHandlers
+                .stream()
+                .filter(handler -> handler.canHandle(signal))
+                .forEach(handler -> handler.actOn(new SignalOnLift(signal, this)));
     }
 
     public DoorState getDoorState() {

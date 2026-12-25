@@ -3,27 +3,26 @@ package ar.com.flow.kata.lift;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class LiftTest {
-    private Lift lift;
-    private Dashboard dashboard;
     private final Button openDoorButton = new OpenDoorButton();
     private final Button closeDoorButton = new CloseDoorButton();
     private final Button firstFloorButton = new FloorButton(1);
     private final Button secondFloorButton = new FloorButton(2);
-    private final Map<SignalKey, SignalHandler> signalHandlers = new HashMap<>();
+    private final Dashboard dashboard = new Dashboard(openDoorButton, closeDoorButton, firstFloorButton, secondFloorButton);
+    private final List<SignalHandler> signalHandlers = List.of(
+            new DoorOpenRequestedHandler(),
+            new DoorCloseRequestedHandler(),
+            new FloorRequestedHandler()
+    );
+    private Lift lift;
 
     @BeforeEach
     public void setUp() {
-        signalHandlers.put(SignalKey.DOOR_OPEN_REQUESTED, new DoorOpenRequestedHandler());
-        signalHandlers.put(SignalKey.DOOR_CLOSE_REQUESTED, new DoorCloseRequestedHandler());
-        signalHandlers.put(SignalKey.FLOOR_REQUESTED, new FloorRequestedHandler());
-        dashboard = new Dashboard(openDoorButton, closeDoorButton, firstFloorButton, secondFloorButton);
         lift = new Lift(dashboard, signalHandlers);
     }
 
