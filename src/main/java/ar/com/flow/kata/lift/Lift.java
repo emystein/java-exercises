@@ -7,7 +7,7 @@ public class Lift implements SignalListener {
     private final Map<SignalKey, SignalHandler> signalHandlers;
     private int floor = 1;
     private DoorState doorState = DoorState.OPEN;
-    private Direction direction;
+    private Direction direction =  Direction.UP;
 
     public Lift(Dashboard dashboard, Map<SignalKey, SignalHandler> signalHandlers) {
         this.dashboard = dashboard;
