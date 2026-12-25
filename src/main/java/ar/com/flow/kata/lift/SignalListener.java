@@ -1,5 +1,5 @@
 package ar.com.flow.kata.lift;
 
-public interface ButtonListener {
+public interface SignalListener {
     public void onSignal(Signal signal);
 }

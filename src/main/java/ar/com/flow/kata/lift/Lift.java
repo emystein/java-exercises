@@ -2,7 +2,7 @@ package ar.com.flow.kata.lift;
 
 import java.util.Map;
 
-public class Lift implements ButtonListener {
+public class Lift implements SignalListener {
     private final Dashboard dashboard;
     private final Map<SignalKey, SignalHandler> signalHandlers;
     private int floor = 1;
@@ -11,7 +11,7 @@ public class Lift implements ButtonListener {
 
     public Lift(Dashboard dashboard, Map<SignalKey, SignalHandler> signalHandlers) {
         this.dashboard = dashboard;
-        this.dashboard.setListener(this);
+        this.dashboard.addListener(this);
         this.signalHandlers = signalHandlers;
     }
 
