@@ -37,42 +37,53 @@ public class LiftTest {
     @Test
     public void startsAtFirstFloorWithTheDoorOpen() {
         assertThat(lift.getFloor()).isEqualTo(1);
-        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
+        assertThat(lift.getDoorState()).isEqualTo(DoorState.OPEN);
     }
 
     @Test
     public void closeTheDoorWhenCloseButtonIsPushedInTheDashboard() {
         dashboard.push(closeDoorButton);
-        assertThat(lift.doorState()).isEqualTo(DoorState.CLOSED);
+
+        assertThat(lift.getDoorState()).isEqualTo(DoorState.CLOSED);
     }
 
     @Test
     public void openTheDoorWhenOpenButtonIsPushedInTheDashboard() {
         dashboard.push(closeDoorButton);
+
         dashboard.push(openDoorButton);
-        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
+
+        assertThat(lift.getDoorState()).isEqualTo(DoorState.OPEN);
     }
 
     @Test
     public void moveToRequestedFloor() {
         assertThat(lift.getFloor()).isEqualTo(1);
+
         dashboard.push(secondFloorButton);
+
         assertThat(lift.getFloor()).isEqualTo(2);
-        assertThat(lift.doorState()).isEqualTo(DoorState.OPEN);
+        assertThat(lift.getDoorState()).isEqualTo(DoorState.OPEN);
     }
 
     @Test
     public void cantMoveToRequestedFloorWhileDoorsAreOpen() {
         lift.openDoor();
+
         assertThrows(IllegalStateException.class, () -> lift.moveToFloor(2));
     }
 
-//    @Test
-//    public void whenRequestedFromAFloorThenItClosesTheDoorAndMoveToTheRequestedFloor() {
-//        Lift lift = new Lift();
-//        LiftCall call = LiftCall.fromFloor(1).direction(Direction.DOWN);
-//        lift.respondToCall(call);
-//        assertThat(lift.getFloor()).isEqualTo(1);
-//        assertThat(lift.isOpen()).isTrue();
-//    }
+    @Test
+    public void whenRequestedFromAFloorThenItClosesTheDoorAndMoveToTheRequestedFloor() {
+        lift.closeDoor();
+        lift.moveToFloor(2);
+        lift.openDoor();
+
+        Call call = Call.fromFloor(1).direction(Direction.UP).build();
+        lift.respondToCall(call);
+
+        assertThat(lift.getFloor()).isEqualTo(1);
+        assertThat(lift.getDoorState()).isEqualTo(DoorState.OPEN);
+        assertThat(lift.getDirection()).isEqualTo(Direction.UP);
+    }
 }

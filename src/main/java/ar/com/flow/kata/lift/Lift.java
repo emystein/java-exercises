@@ -7,6 +7,7 @@ public class Lift implements ButtonListener {
     private final Map<SignalKey, SignalHandler> signalHandlers;
     private int floor = 1;
     private DoorState doorState = DoorState.OPEN;
+    private Direction direction;
 
     public Lift(Dashboard dashboard, Map<SignalKey, SignalHandler> signalHandlers) {
         this.dashboard = dashboard;
@@ -32,8 +33,16 @@ public class Lift implements ButtonListener {
         signalHandler.actOn(this);
     }
 
-    public DoorState doorState() {
+    public DoorState getDoorState() {
         return doorState;
+    }
+
+    public Direction getDirection() {
+        return direction;
+    }
+
+    public void setDirection(Direction direction) {
+        this.direction = direction;
     }
 
     public void moveToFloor(int requestedFloor) {
@@ -41,5 +50,12 @@ public class Lift implements ButtonListener {
             throw new IllegalStateException("Can't move with doors open");
         }
         floor = requestedFloor;
+    }
+
+    public void respondToCall(Call call) {
+        this.closeDoor();
+        this.setDirection(call.getDirection());
+        this.moveToFloor(call.getCallingFloor());
+        this.openDoor();
     }
 }
