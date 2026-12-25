@@ -1,15 +1,11 @@
 package ar.com.flow.kata.lift;
 
 public class FloorRequestedHandler implements SignalHandler {
-    private Signal signal;
-
-    public void setSignal(Signal signal) {
-        this.signal = signal;
-    }
-
-    public void actOn(Lift lift) {
+    public void actOn(GignalOnLift signalOnLift) {
+        var lift = signalOnLift.lift();
+        var requestedFloor = signalOnLift.signal().value();
         lift.closeDoor();
-        lift.moveToFloor(signal.value());
+        lift.moveToFloor(requestedFloor);
         lift.openDoor();
     }
 }

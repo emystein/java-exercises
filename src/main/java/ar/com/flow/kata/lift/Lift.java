@@ -29,8 +29,7 @@ public class Lift implements SignalListener {
 
     public void onSignal(Signal signal) {
         SignalHandler signalHandler = signalHandlers.get(signal.key());
-        signalHandler.setSignal(signal);
-        signalHandler.actOn(this);
+        signalHandler.actOn(new GignalOnLift(signal, this));
     }
 
     public DoorState getDoorState() {
